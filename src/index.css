@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-soft-charcoal antialiased selection:bg-wine/50 selection:text-ivory;
+    overflow-x: hidden;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    touch-action: manipulation;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+  a {
+    @apply text-wine underline underline-offset-4 decoration-wine/30 hover:decoration-wine transition-colors duration-300;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    @apply bg-dusty-rose/40 rounded-full hover:bg-dusty-rose/60 transition-colors;
+  }
+}
+
+@layer components {
+  .editorial-heading {
+    @apply text-wine font-serif tracking-tighter;
+  }
+  .editorial-heading-primary {
+    @apply text-[clamp(2.5rem,6vw,4.5rem)] font-serif tracking-tighter text-wine italic;
+  }
+  .glass-card {
+    @apply bg-white/55 backdrop-blur-md border border-blush/45 rounded-2xl shadow-sm;
+  }
+  .petal {
+    position: absolute;
+    pointer-events: none;
+    z-index: 15;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.6'/%3E%3C/svg%3E");
+  user-select: none;
+}
+
+.ambient-glow {
+  position: fixed;
+  top: -25%;
+  left: -25%;
+  width: 150vw;
+  height: 150vw;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(101, 38, 59, 0.16) 0%, rgba(56, 21, 34, 0) 50%, transparent 65%),
+    radial-gradient(circle at 75% 75%, rgba(201, 140, 158, 0.11) 0%, rgba(56, 21, 34, 0) 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: glow 10s ease-in-out infinite alternate;
+  user-select: none;
+}
+
+.section-spacer {
+  @apply min-h-[80vh] md:min-h-[100vh] py-20 md:py-32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ambient-glow, .petal, .sparkle {
+    animation: none !important;
+  }
+}
